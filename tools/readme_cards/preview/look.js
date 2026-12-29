@@ -1,5 +1,0 @@
-// photograph every page at one size. usage: node look.js pagesdir outdir width height tag
-const { chromium } = require('playwright'); const path = require('path'); const [dir, out, w, h, tag] = process.argv.slice(2);
-(async () => { require('fs').mkdirSync(out, { recursive: true }); const b = await chromium.launch(); await Promise.all(require('fs').readdirSync(dir).filter(f => f.endsWith('.html') && (tag !== 'site' && tag !== 'readme' || f.includes(tag))).map(async f => {
-  const p = await (await b.newContext({ viewport: { width: +w, height: +h }, reducedMotion: 'reduce' })).newPage(); const bad = []; p.on('pageerror', e => bad.push(e.message)); p.on('console', m => m.type() === 'error' && bad.push(m.text())); p.on('request', r => /^(https?|ws)/.test(r.url()) && bad.push('request ' + r.url()));
-  await p.goto('file://' + path.resolve(dir, f)); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(f.includes('readme') ? 5000 : 700); await p.screenshot({ path: path.join(out, f.replace('.html', '.png')) }); console.log(f, bad.length ? bad.slice(0, 3) : 'ok'); })); await b.close(); })();

@@ -1,8 +1,0 @@
-__pycache__/
-fonts/
-out/
-.advances.json
-preview/pages/
-preview/shots/
-preview/*.html
-!preview/app.html

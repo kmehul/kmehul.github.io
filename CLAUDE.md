@@ -13,7 +13,8 @@ it), commit, then push again.
 
 ## Editing the site
 
-- Page content lives in `tools/build.py`. Never edit `index.html` or `designs/*.html` by
+- Page content lives in `tools/build.py`, and the drawings (hero art, map, charts, table
+  diagrams) in `tools/visuals.py`. Never edit `index.html` or `designs/*.html` by
   hand; they are generated. Rebuild with `python3 tools/build.py` and commit the output.
 - Outside `build.py`: `js/site.js` holds the contact email fallback and the FormSubmit
   endpoint (also in `build.py`), and `og-image.png` is a static link-preview image with
@@ -32,11 +33,12 @@ When given a new resume PDF:
    whitespace-only noise).
 2. Replace `KumarMehul_Resume.pdf` with it, keeping that exact filename (the site links
    to it).
-3. Grep `tools/build.py` for every changed fact or figure, since they repeat across the
-   hero, stats band, about, experience, projects, skills, education and meta tags.
-   A new email needs `js/site.js` and a new FormSubmit endpoint too; a new name or title
-   needs `og-image.png` redone. The build asserts 94,689 trips and the 17.8% peak
-   against the chart data, so changing those needs new data from the CitiBike notebooks.
+3. Grep `tools/build.py` and `tools/visuals.py` for every changed fact or figure, since
+   they repeat across the hero, stats band, about, experience, projects, skills,
+   education and meta tags. A new email needs `js/site.js` and a new FormSubmit endpoint
+   too; a new name or title needs `og-image.png` redone. The build asserts 94,689 trips
+   and the 17.8% peak against the chart data, so changing those needs new data from the
+   CitiBike notebooks.
 4. Rebuild, then ship as above.
 5. Check the same changes against the GitHub profile cards (`kmehul/kmehul`), which repeat
    the title, job, projects, skills, education and email. All of it is in that repo's

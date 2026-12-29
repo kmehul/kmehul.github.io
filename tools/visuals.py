@@ -3,7 +3,8 @@
 build.py calls these for the linear, editorial and vercel designs. Colours come from the
 design's CSS tokens, so every drawing follows light and dark mode without a second copy.
 Map data (tools/citibike_map.json): station coordinates and flows from the project's Tableau
-workbook, shoreline traced from the public Terrain Tiles elevation set.
+workbook, shoreline traced from Terrain Tiles on AWS (elevation data courtesy of the U.S.
+Geological Survey).
 """
 import html
 import json

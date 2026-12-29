@@ -21,7 +21,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True  # no cache folder next to the published files
 import visuals  # noqa: E402
 
-LIVE = "stripe"
+LIVE = "editorial"
 
 ROOT = Path(__file__).resolve().parent.parent
 
