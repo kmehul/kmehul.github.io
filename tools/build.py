@@ -306,7 +306,7 @@ def stats_band():
 ABOUT = '''<section class="section about" id="about">
   <div class="wrap">
     <p class="eyebrow reveal">About</p>
-    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, experienced in data extraction, preparation, and validation, and in visualization and business intelligence through analytics projects.</span> <span class="t2">I use Python (pandas) and SQL to turn raw data into recommendations and Tableau dashboards that non-technical audiences can follow. I also design dimensional models and build ETL workflows that bring data from many sources into one warehouse.</span></p>
+    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, experienced in data extraction, preparation, and validation, and in visualization and business intelligence through analytics projects.</span> <span class="t2">I turn raw data into recommendations and dashboards that non-technical audiences can follow. I also design dimensional models and build ETL workflows that bring data from many sources into one warehouse.</span></p>
   </div>
 </section>'''
 
