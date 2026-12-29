@@ -66,7 +66,7 @@ h2 { margin: 0; font-size: 17px; font-weight: 600; }
   <fieldset class="seg"><legend>Page</legend><label><input type="radio" name="p" value="site"><span>Website</span></label><label><input type="radio" name="p" value="readme"><span>GitHub README</span></label></fieldset>
   <fieldset class="seg"><legend>Mode</legend><label><input type="radio" name="t" value="light"><span>Light</span></label><label><input type="radio" name="t" value="dark"><span>Dark</span></label></fieldset>
   <fieldset class="seg"><legend>Screen</legend><label><input type="radio" name="w" value="desktop"><span>Desktop</span></label><label><input type="radio" name="w" value="phone"><span>Phone</span></label></fieldset>
-  <select class="plain" id="jump" aria-label="Go to a section"><option value="top">Top</option><option value="about">About</option><option value="experience">Experience</option><option value="citibike">CitiBike map</option><option value="charts">Bar and line charts</option><option value="imdb">IMDB tables</option><option value="food">Food tables</option><option value="tracker">Music tracker</option><option value="skills">Skills</option><option value="education">Education</option><option value="contact">Contact</option></select>
+  <select class="plain" id="jump" aria-label="Go to a section"><option value="top">Top</option><option value="about">About</option><option value="experience">Experience</option><option value="citibike">CitiBike map</option><option value="charts">Bar and line charts</option><option value="drain">Station drain chart</option><option value="imdb">IMDB tables</option><option value="food">Food tables</option><option value="tracker">Music tracker</option><option value="skills">Skills</option><option value="education">Education</option><option value="contact">Contact</option></select>
 </header>
 <main id="grid">
 {{GRID}}
@@ -106,7 +106,7 @@ h2 { margin: 0; font-size: 17px; font-weight: 600; }
     bar.hidden = stage.hidden = false; grid.hidden = true;
     ['d', 'p', 't', 'w'].forEach(function (n) { d.querySelector('input[name=' + n + '][value=' + S[n] + ']').checked = true; });
     $('count').textContent = (views.indexOf(key()) + 1) + ' of 12';
-    jump.querySelector('[value=tracker]').disabled = S.p === 'site'; jump.querySelector('[value=charts]').disabled = S.p === 'readme';
+    jump.querySelector('[value=tracker]').disabled = S.p === 'site'; jump.querySelector('[value=charts]').disabled = jump.querySelector('[value=drain]').disabled = S.p === 'readme';
     fit();
     if (loaded !== S.d + S.p + S.w) load(); else frame.contentWindow.postMessage({ theme: S.t }, '*');
   }
@@ -126,6 +126,11 @@ h2 { margin: 0; font-size: 17px; font-weight: 600; }
     if (e.data.at) { at = e.data.at; jump.value = at.id; }
     if (e.data.key) step(e.data.key === 'ArrowLeft' ? -1 : 1);
   });
+  function link() {  // #editorial-site-light-drain opens that page at that section
+    var v = location.hash.slice(1).split('-'), k = v.slice(0, 3).join('-'); if (views.indexOf(k) < 0) return;
+    at = v[3] && jump.querySelector('[value="' + v[3].replace(/\W/g, '') + '"]') ? { id: v[3] } : null; jump.value = at ? at.id : 'top'; loaded = ''; show({ d: v[0], p: v[1], t: v[2] });
+  }
+  addEventListener('hashchange', link); link();
   addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
 })(document);
 </script>

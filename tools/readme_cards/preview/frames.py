@@ -19,7 +19,7 @@ FACES = {  # file: family, style, weights the site asks Google Fonts for
     "inter": ("Inter", "normal", "300 700"), "geist": ("Geist", "normal", "300 700"), "geistmono": ("Geist Mono", "normal", "400 500"),
     "franklin": ("Libre Franklin", "normal", "400 700"), "newsreader": ("Newsreader", "normal", "300 700"), "newsreader-i": ("Newsreader", "italic", "300 600")}
 USES = {"linear": ["inter"], "editorial": ["newsreader", "newsreader-i", "franklin"], "vercel": ["geist", "geistmono"]}
-ORDER = ["top", "about", "experience", "citibike", "charts", "imdb", "food", "tracker", "skills", "education", "contact"]
+ORDER = ["top", "about", "experience", "citibike", "charts", "drain", "imdb", "food", "tracker", "skills", "education", "contact"]
 
 BRIDGE = """<script>
 (function (d, P) {
@@ -28,7 +28,7 @@ BRIDGE = """<script>
   function tell(m) { if (parent !== window) parent.postMessage(m, '*'); }
   function top(e) { var y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; }  // where a block sits once its fade-in has settled
   function marks() {
-    var m = order.map(function (id) { var e = d.getElementById(id) || (id === 'charts' && d.querySelector('.finding')); return e && { id: id, y: id === 'top' ? 0 : top(e) }; }).filter(Boolean);
+    var m = order.map(function (id) { var e = d.getElementById(id) || d.querySelectorAll('.finding')[{ charts: 0, drain: 1 }[id]]; return e && { id: id, y: id === 'top' ? 0 : top(e) }; }).filter(Boolean);
     m.push({ id: '', y: root.scrollHeight }); return m;
   }
   function where() { var m = marks(), y = scrollY + 90, i = 0; while (i < m.length - 2 && m[i + 1].y <= y + 2) i++; return { id: m[i].id, k: Math.min(1, Math.max(0, y - m[i].y) / (m[i + 1].y - m[i].y || 1)) }; }

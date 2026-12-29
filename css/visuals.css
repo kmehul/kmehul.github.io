@@ -64,6 +64,5 @@
   .dv-grouped .dv-row.drain .dv-name, .dv-grouped .dv-row.surplus .dv-name { justify-self: start; text-align: left; padding: 0; }
   .dv-grouped .dv-track { min-height: 14px; }
   .lc-tag { left: 56%; top: var(--ys); font-size: 12px; }
-  .dv-heads > span:first-child { display: none; }
 }
 .chart-data[open] { overflow-x: auto; } /* a wide table scrolls inside its card on small phones */

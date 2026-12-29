@@ -366,7 +366,7 @@ def dashboard_figure(design, p):
 
 def case(design, p):
     hourly, flow = ((hourly_chart(), flow_chart()) if design == "stripe" else
-                    (visuals.hourly_chart(design, MEMBER, CASUAL), visuals.flow_chart(design, STATIONS)))
+                    (visuals.hourly_chart(design, MEMBER, CASUAL), visuals.flow_chart(STATIONS)))
     return f'''<article class="case card reveal" id="citibike">
       <header class="case-head">
         <p class="eyebrow">Featured case study</p>

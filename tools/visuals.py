@@ -132,40 +132,32 @@ ICON_OUT = '<svg class="dv-ico" viewBox="0 0 16 16" aria-hidden="true"><circle c
 ICON_IN = '<svg class="dv-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M10 6l-4 4M9.4 10H6V6.6"/></svg>'
 
 
-def flow_chart(design, stations):
-    """linear and vercel: two groups that share one zero line on the left, bar length = bikes a day.
-    editorial: diverging bars around a zero line, each side named above its half."""
-    grouped = design != "editorial"
-    full = 8 if grouped else 10  # bikes a day across the whole track, or at each end of the axis
+def flow_chart(stations):
+    """Two groups that share one zero line on the left, bar length = bikes a day."""
+    full = 8  # bikes a day across the whole track
     names = {"drain": "Draining (more departures)", "surplus": "Surplus (more arrivals)"}
     rows, table, last = [], [], None
-    ordered = stations if not grouped else [s for s in stations if s[1] > 0] + sorted((s for s in stations if s[1] < 0), key=lambda s: s[1])
+    ordered = [s for s in stations if s[1] > 0] + sorted((s for s in stations if s[1] < 0), key=lambda s: s[1])
     for name, v, days, imb in ordered:
         side = "drain" if v > 0 else "surplus"
         n = html.escape(name)
         head, _, tail = n.rpartition(" ")
         label = f"{head}&nbsp;{tail}" if head else n
-        if grouped and side != last:
+        if side != last:
             k = sum((s[1] > 0) == (v > 0) for s in stations)
             rows.append(f'<li class="dv-group {side}">{ICON_OUT if side == "drain" else ICON_IN}<span>{names[side]}</span><em>{k}</em></li>')
             last = side
-        w = abs(v) / full * (100 if grouped else 50)
+        w = abs(v) / full * 100
         rows.append(f'<li class="dv-row {side}" tabindex="0"><span class="dv-name">{label}</span>'
                     f'<span class="dv-track"><span class="dv-bar {side}" style="--w:{w:.2f}%;--v:{abs(v)}"><span class="dv-val">{signed(v)}</span></span></span>'
                     f'<span class="chart-tip dv-tip" aria-hidden="true"><strong>{signed(v)} bikes a day</strong><span class="tip-name">{n}</span>'
                     f'<span>{imb:.1f}% imbalance &middot; {days} qualifying days</span></span></li>')
     for name, v, days, imb in stations:
         table.append(f'<tr><th scope="row">{html.escape(name)}</th><td>{signed(v)}</td><td>{imb:.1f}%</td><td>{days}</td></tr>')
-    if grouped:
-        ticks = "".join(f'<span style="left:{t / full * 100:.2f}%">{t}</span>' for t in range(0, full + 1, 2))
-        legend = ""
-    else:
-        ticks = "".join(f'<span style="left:{50 + t / full * 50:.2f}%">{"0" if t == 0 else signed(t).rstrip("0").rstrip(".")}</span>' for t in (-10, -5, 0, 5, 10))
-        legend = (f'<div class="dv-heads" aria-hidden="true"><span></span><span class="dv-sides"><span><i class="key surplus"></i>{names["surplus"]}</span>'
-                  f'<span><i class="key drain"></i>{names["drain"]}</span></span></div>')
-    return f'''<figure class="fig chart dv{" dv-grouped" if grouped else ""}">
+    ticks = "".join(f'<span style="left:{t / full * 100:.2f}%">{t}</span>' for t in range(0, full + 1, 2))
+    return f'''<figure class="fig chart dv dv-grouped">
           <div class="chart-head"><p class="chart-title">Average daily bike flow by station</p></div>
-          {legend}<ol class="dv-rows">{"".join(rows)}</ol>
+          <ol class="dv-rows">{"".join(rows)}</ol>
           <div class="dv-axis" aria-hidden="true"><span></span><span class="dv-ticks">{ticks}</span></div>
           <figcaption>Departures minus arrivals, averaged over days with more than 25 rides at stations with at least 6 such days. <span class="src">Source: Citi Bike System Data, May 2026.</span></figcaption>
           <details class="chart-data"><summary>View data</summary><table><thead><tr><th scope="col">Station</th><th scope="col">Bikes a day</th><th scope="col">Imbalance</th><th scope="col">Qualifying days</th></tr></thead><tbody>{"".join(table)}</tbody></table></details>
