@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Three designs: website and GitHub README</title>
+<meta name="claude:search" content="Preview of three designs, Linear, Editorial and Vercel, for a data analyst portfolio. Each one is shown as a full website and as a matching GitHub README, in light and dark. Open any of the 12 pictures to use that page, then switch design, page, mode or phone size, or jump to a section such as the station map or the bar and line charts. A design comparison, or theme picker.">
 <style>
 :root { color-scheme: light dark; --bg: #f1f1ef; --bar: #fbfbfa; --ink: #1c1c1a; --soft: #62625c; --line: #d6d6d1; --focus: #2a6fdb; }
 @media (prefers-color-scheme: dark) { :root { --bg: #141413; --bar: #1e1e1c; --ink: #ececea; --soft: #a5a59e; --line: #3b3b38; --focus: #7fb0ff; } }
+:root[data-theme=light] { color-scheme: light; --bg: #f1f1ef; --bar: #fbfbfa; --ink: #1c1c1a; --soft: #62625c; --line: #d6d6d1; --focus: #2a6fdb; }
+:root[data-theme=dark] { color-scheme: dark; --bg: #141413; --bar: #1e1e1c; --ink: #ececea; --soft: #a5a59e; --line: #3b3b38; --focus: #7fb0ff; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
