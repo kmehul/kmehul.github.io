@@ -15,7 +15,11 @@ import argparse
 import hashlib
 import html
 import re
+import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # no cache folder next to the published files
+import visuals  # noqa: E402
 
 LIVE = "stripe"
 
@@ -28,14 +32,14 @@ DESIGNS = {
     "stripe": {"label": "Stripe", "note": "Light, silk gradient, two-tone headlines",
                "fonts": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&display=swap",
                "accent": "%23533afd"},
-    "linear": {"label": "Linear", "note": "Dark, precise, soft indigo glow",
+    "linear": {"label": "Linear", "note": "An app window, glowing data lines, indigo accents",
                "fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap",
                "accent": "%235e6ad2"},
-    "editorial": {"label": "Editorial", "note": "Data journalism: warm paper, serif, ruled columns",
+    "editorial": {"label": "Editorial", "note": "A newspaper front page: warm paper, serif, ruled columns",
                   "fonts": ("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;"
                             "1,6..72,300..600&family=Libre+Franklin:wght@400;500;600;700&display=swap"),
                   "accent": "%230f5e66", "no_count": True},
-    "vercel": {"label": "Vercel", "note": "Monochrome Swiss grid, Geist type",
+    "vercel": {"label": "Vercel", "note": "Black, white and one blue on a Swiss grid, data drawn in squares",
                "fonts": "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap",
                "accent": "%23171717"},
 }
@@ -256,6 +260,7 @@ def hero(design, p):
     <p class="hero-sub reveal"><span class="t1">Data Analyst.</span> <span class="t2">SQL, Python, Tableau. From raw data to decisions that stick.</span></p>
     {actions}
     {links}
+    {visuals.work_window(SECTIONS)}
   </div>
 </section>'''
 
@@ -269,6 +274,7 @@ def hero(design, p):
       <p class="hero-sub reveal">SQL, Python, Tableau. From raw data to decisions that stick.</p>
       {actions}
       {links}
+      {visuals.ride_matrix(MEMBER, CASUAL)}
     </div>
   </div>
 </section>'''
@@ -283,20 +289,30 @@ def hero(design, p):
     <p class="hero-byline reveal">India &middot; Open to relocation</p>
     {actions}
     {links}
-    <nav class="hero-index reveal" aria-label="In this portfolio"><p class="ix-label">In this portfolio</p><ol>{index}</ol></nav>
+    <div class="front reveal">
+      <nav class="hero-index" aria-label="In this portfolio"><p class="ix-label">In this portfolio</p><ol>{index}</ol></nav>
+      {visuals.ride_rose(MEMBER, CASUAL)}
+      {stats()}
+    </div>
   </div>
 </section>'''
 
 
-def stats_band():
-    return f'''<section class="stats-band">
-  <div class="wrap">
-    <dl class="stats reveal">
+def stats(extra=""):
+    return f'''<dl class="stats{extra}">
       {stat("94,689", "CitiBike trips cleaned and analyzed", 94689)}
       {stat("8,000", "foundation records audited", 8000, prefix="~")}
       {stat("8.9", "records in a dimensional warehouse", 8.9, 1, prefix="~", suffix="M")}
       {stat("17", "heterogeneous sources integrated", 17)}
-    </dl>
+    </dl>'''
+
+
+def stats_band(design):
+    if design == "editorial":  # the numbers run down the front page instead
+        return ""
+    return f'''<section class="stats-band">
+  <div class="wrap">
+    {stats(" reveal")}
   </div>
 </section>'''
 
@@ -338,7 +354,19 @@ EXPERIENCE = f'''<section class="section experience" id="experience">
 </section>'''
 
 
-def case(p):
+def dashboard_figure(design, p):
+    link = f'<a href="{LINKS["dashboard"]}" target="_blank" rel="noopener">Open the live dashboard {ARR}</a>'
+    if design != "stripe":
+        return visuals.station_map(design, link)
+    return f'''<figure class="fig fig-hero">
+        <a href="{LINKS["dashboard"]}" target="_blank" rel="noopener"><img src="{p}assets/cb-dashboard.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Tableau map of all 108 CitiBike stations in Jersey City and Hoboken, colored by daily net bike flow from surplus (blue) to deficit (orange) and sized by magnitude."></a>
+        <figcaption>All 108 stations by average daily bike flow. Color shows direction (drain or surplus), size shows magnitude, and the 27 lower-volume stations use a separate marker. {link}</figcaption>
+      </figure>'''
+
+
+def case(design, p):
+    hourly, flow = ((hourly_chart(), flow_chart()) if design == "stripe" else
+                    (visuals.hourly_chart(design, MEMBER, CASUAL), visuals.flow_chart(design, STATIONS)))
     return f'''<article class="case card reveal" id="citibike">
       <header class="case-head">
         <p class="eyebrow">Featured case study</p>
@@ -347,10 +375,7 @@ def case(p):
         <p class="case-meta"><span class="case-dates">Jun 2026 - Jul 2026</span><span class="case-stack">{stack(["PostgreSQL", "Python (pandas, matplotlib, seaborn)", "Tableau"])}</span></p>
       </header>
 
-      <figure class="fig fig-hero">
-        <a href="{LINKS["dashboard"]}" target="_blank" rel="noopener"><img src="{p}assets/cb-dashboard.jpg" width="1600" height="1066" loading="lazy" decoding="async" alt="Tableau map of all 108 CitiBike stations in Jersey City and Hoboken, colored by daily net bike flow from surplus (blue) to deficit (orange) and sized by magnitude."></a>
-        <figcaption>All 108 stations by average daily bike flow. Color shows direction (drain or surplus), size shows magnitude, and the 27 lower-volume stations use a separate marker. <a href="{LINKS["dashboard"]}" target="_blank" rel="noopener">Open the live dashboard {ARR}</a></figcaption>
-      </figure>
+      {dashboard_figure(design, p)}
 
       <dl class="stats stats-4">
         {stat("94,689", "trips after cleaning", 94689)}
@@ -381,7 +406,7 @@ def case(p):
             <p class="duo-note">Average ride length</p>
           </div>
         </div>
-        {hourly_chart()}
+        {hourly}
       </section>
 
       <section class="finding finding-wide">
@@ -390,7 +415,7 @@ def case(p):
           <h4>Bike drain concentrates in one corridor.</h4>
           <p>Oakland Ave, McGinley Square, and Glenwood Ave lose the most bikes every day, and the draining stations cluster in a single Jersey City corridor. Surplus stations such as River St &amp; Newark St and City Hall split evenly across both cities.</p>
         </div>
-        {flow_chart()}
+        {flow}
       </section>
 
       <section class="case-block reco">
@@ -410,10 +435,13 @@ def case(p):
     </article>'''
 
 
-def mini(p, key, dates, title, items, desc, chips, img, w, h, alt, caption):
+def mini(design, p, key, dates, title, items, desc, chips, img, w, h, alt, caption):
     chip_html = "".join(f"<li>{c}</li>" for c in chips)
-    return f'''<article class="mini card reveal">
-        <figure class="fig mini-fig"><img src="{p}assets/{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}"><figcaption>{caption}</figcaption></figure>
+    pic, anchor = f'<img src="{p}assets/{img}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{alt}">', ""
+    if design != "stripe":
+        pic, anchor = visuals.model_diagram(design, key), f' id="{key}"'
+    return f'''<article class="mini card reveal"{anchor}>
+        <figure class="fig mini-fig">{pic}<figcaption>{caption}</figcaption></figure>
         <div class="mini-body">
           <p class="mini-meta">{dates}</p>
           <h3 class="mini-title">{title}</h3>
@@ -425,15 +453,15 @@ def mini(p, key, dates, title, items, desc, chips, img, w, h, alt, caption):
       </article>'''
 
 
-def projects(p):
-    imdb = mini(p, "imdb", "Dec 2023 - Apr 2024", "IMDB Movie Data Analysis",
+def projects(design, p):
+    imdb = mini(design, p, "imdb", "Dec 2023 - Apr 2024", "IMDB Movie Data Analysis",
                 ["Alteryx", "Talend", "Tableau", "Azure SQL", "E/R Studio"],
                 "Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built self-service Tableau dashboards that let users compare ratings and revenue by genre, track output and rating trends across years, and review seasonal release performance and regional release footprint.",
                 ["~1M source records", "17 sources", "~8.9M-record warehouse", "12 tables"],
                 "imdb-model.png", 1219, 762,
                 "E/R Studio logical model of the IMDB warehouse with dimension, fact and bridge tables.",
                 "The 12-table dimensional model in E/R Studio: 6 dimensions, 2 fact tables, and 4 bridge tables.")
-    food = mini(p, "food", "Oct 2023 - Nov 2023", "California Food Inspection Analysis",
+    food = mini(design, p, "food", "Oct 2023 - Nov 2023", "California Food Inspection Analysis",
                 ["Alteryx", "Talend", "Tableau", "Azure SQL", "MySQL", "E/R Studio"],
                 "Built a compliance analytics system for Sonoma County food facility inspections. Designed a 5-table star schema, profiled and cleansed source data in Alteryx, loaded into Azure SQL via Talend, and built Tableau dashboards covering inspection trends, pass/fail analysis, violation category breakdowns, and geographic risk distribution.",
                 ["5-table star schema", "Sonoma County", "Tableau dashboards"],
@@ -443,7 +471,7 @@ def projects(p):
     return f'''<section class="section projects" id="projects">
   <div class="wrap">
     {section_head("Projects", "From raw data to decisions.", "Three end-to-end analyses across mobility, entertainment, and food safety data.")}
-    {case(p)}
+    {case(design, p)}
     <div class="mini-grid">
       {imdb}
       {food}
@@ -533,6 +561,11 @@ def nav(p):
 </header>'''
 
 
+# The three newer designs come in light and dark and follow the visitor's own setting, as it changes
+THEME = '''
+  <meta name="color-scheme" content="light dark">
+  <script>(function (d, m) { function set() { d.dataset.theme = m.matches ? 'dark' : 'light'; } set(); m.addEventListener('change', set); })(document.documentElement, matchMedia('(prefers-color-scheme: dark)'));</script>'''
+
 PREVIEW_BADGE = '''<a class="preview-badge" href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:200;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(17,17,17,.88);color:#fff;font:500 13px/1 -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)">Design preview: {label} &middot; All options</a>'''
 
 
@@ -550,14 +583,19 @@ def page(key, preview=False):
                f"font-family='-apple-system,sans-serif' font-weight='600' fill='white' text-anchor='middle'%3EKM%3C/text%3E%3C/svg%3E")
     robots = ('\n  <meta name="robots" content="noindex, nofollow">\n  <link rel="canonical" href="https://kmehul.github.io/">'
               if preview else "")
+    theme, mode = ("", "") if key == "stripe" else (THEME, f' data-theme="{"dark" if key == "linear" else "light"}"')
+    shared = extra = ""
+    if key != "stripe":
+        shared = f'\n  <link rel="stylesheet" href="{p}{versioned("css/visuals.css")}">'
+        extra = f'\n<script src="{p}{versioned("js/visuals.js")}"></script>'
     guides = '<div class="guides" aria-hidden="true"><i></i><i></i><i></i></div>\n' if key == "stripe" else ""
     badge = PREVIEW_BADGE.format(label=d["label"]) + "\n" if preview else ""
     return f'''<!DOCTYPE html>
 <!-- Generated by tools/build.py ({key} design). Edit the script, not this file. -->
-<html lang="en" data-design="{key}"{count}>
+<html lang="en" data-design="{key}"{mode}{count}>
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">{theme}
   <title>Kumar Mehul - Data Analyst</title>
   <meta name="description" content="Kumar Mehul - Data Analyst. SQL, Python, Tableau. From raw data to decisions that stick.">{robots}
   <meta property="og:type" content="website">
@@ -575,23 +613,23 @@ def page(key, preview=False):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{d['fonts']}">
-  <link rel="stylesheet" href="{p}{versioned('css/base.css')}">
+  <link rel="stylesheet" href="{p}{versioned('css/base.css')}">{shared}
   <link rel="stylesheet" href="{p}{versioned(f'css/{key}.css')}">
 </head>
 <body>
 {guides}{nav(p)}
 <main id="top">
 {hero(key, p)}
-{stats_band()}
+{stats_band(key)}
 {ABOUT}
 {EXPERIENCE}
-{projects(p)}
+{projects(key, p)}
 {SKILLS}
 {EDUCATION}
 {CONTACT}
 </main>
 {footer(p)}
-{badge}<script src="{p}{versioned('js/site.js')}"></script>
+{badge}<script src="{p}{versioned('js/site.js')}"></script>{extra}
 </body>
 </html>
 '''

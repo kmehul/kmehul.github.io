@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three designs: website and GitHub README</title>
+<style>
+:root { color-scheme: light dark; --bg: #f1f1ef; --bar: #fbfbfa; --ink: #1c1c1a; --soft: #62625c; --line: #d6d6d1; --focus: #2a6fdb; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141413; --bar: #1e1e1c; --ink: #ececea; --soft: #a5a59e; --line: #3b3b38; --focus: #7fb0ff; } }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; height: 100dvh; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; background: var(--bar); border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; min-width: 0; margin: 0; padding: 2px; border: 1px solid var(--line); border-radius: 8px; }
+.seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.seg label { position: relative; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span { display: block; padding: 4px 10px; border-radius: 6px; color: var(--soft); white-space: nowrap; }
+.seg input:hover + span { color: var(--ink); }
+.seg input:checked + span { background: var(--ink); color: var(--bar); }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.step { display: inline-flex; align-items: center; gap: 2px; }
+.step output { min-width: 5.4em; text-align: center; font-variant-numeric: tabular-nums; }
+.plain { height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+.plain:hover { border-color: var(--soft); }
+.step .plain { width: 32px; padding: 0; font-size: 17px; line-height: 1; }
+select.plain { padding: 0 6px; background: var(--bar); }
+@media (max-width: 760px) { .bar { gap: 6px 8px; padding: 8px; } #jump { order: 1; flex: 1; min-width: 0; max-width: 190px; } .seg { order: 3; } .seg:has([name=w]) { order: 2; } .seg:has([name=d]) { order: 2; } .seg span { padding: 4px 8px; } }
+
+#grid { flex: 1; min-height: 0; overflow: auto; padding: 24px clamp(14px, 3vw, 40px) 40px; }
+#grid > * { max-width: 1480px; margin-inline: auto; }
+h1 { margin-block: 0 4px; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+h2 { margin: 0; font-size: 17px; font-weight: 600; }
+#grid p { margin-block: 0; color: var(--soft); max-width: 72ch; }
+#grid .lead { margin-inline: auto; max-width: 1480px; }
+#grid section { margin-block-start: 30px; }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+@media (max-width: 860px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.shot { display: block; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px var(--line); }
+.shot:hover img { box-shadow: 0 0 0 2px var(--soft); }
+.shot span { display: block; padding: 6px 2px 0; }
+
+#stage { flex: 1; min-height: 0; position: relative; overflow: hidden; overflow: clip; }
+#box { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; overflow: clip; background: var(--bar); }
+#box.phone { border-radius: 26px; box-shadow: 0 0 0 1px var(--line); }
+#box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+#box.ready iframe { visibility: visible; }
+#pic { display: block; width: 100%; }
+#box:not(.stuck) #pic { visibility: hidden; }
+#note { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bar); }
+</style>
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <button class="plain" id="all" type="button">All 12</button>
+  <div class="step"><button class="plain" id="prev" type="button" aria-label="Previous view">&lsaquo;</button><output id="count"></output><button class="plain" id="next" type="button" aria-label="Next view">&rsaquo;</button></div>
+  <fieldset class="seg"><legend>Design</legend><label><input type="radio" name="d" value="linear"><span>Linear</span></label><label><input type="radio" name="d" value="editorial"><span>Editorial</span></label><label><input type="radio" name="d" value="vercel"><span>Vercel</span></label></fieldset>
+  <fieldset class="seg"><legend>Page</legend><label><input type="radio" name="p" value="site"><span>Website</span></label><label><input type="radio" name="p" value="readme"><span>GitHub README</span></label></fieldset>
+  <fieldset class="seg"><legend>Mode</legend><label><input type="radio" name="t" value="light"><span>Light</span></label><label><input type="radio" name="t" value="dark"><span>Dark</span></label></fieldset>
+  <fieldset class="seg"><legend>Screen</legend><label><input type="radio" name="w" value="desktop"><span>Desktop</span></label><label><input type="radio" name="w" value="phone"><span>Phone</span></label></fieldset>
+  <select class="plain" id="jump" aria-label="Go to a section"><option value="top">Top</option><option value="about">About</option><option value="experience">Experience</option><option value="citibike">CitiBike map</option><option value="charts">Bar and line charts</option><option value="imdb">IMDB tables</option><option value="food">Food tables</option><option value="tracker">Music tracker</option><option value="skills">Skills</option><option value="education">Education</option><option value="contact">Contact</option></select>
+</header>
+<main id="grid">
+{{GRID}}
+</main>
+<div id="stage" hidden><div id="box"><img id="pic" alt=""></div><p id="note" hidden>This pane is not letting the page run, so this is a picture of it. The page works if you save the file and open it in a browser.</p></div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+(function (d) {
+  var $ = function (id) { return d.getElementById(id); }, D = JSON.parse($('data').textContent);
+  var bar = $('bar'), grid = $('grid'), stage = $('stage'), box = $('box'), pic = $('pic'), note = $('note'), jump = $('jump');
+  var S = { d: 'linear', p: 'site', t: 'light', w: 'desktop' }, at = null, frame = null, loaded = '', timer = 0, views = [];
+  ['linear', 'editorial', 'vercel'].forEach(function (a) { ['site', 'readme'].forEach(function (p) { ['light', 'dark'].forEach(function (t) { views.push([a, p, t].join('-')); }); }); });
+  var key = function () { return [S.d, S.p, S.t].join('-'); };
+
+  function page() {
+    var js = function (v) { return JSON.stringify(v).replace(/</g, '\\u003c'); }, readme = S.p === 'readme', s = D[S.p][S.d];
+    var put = { CARDS: readme ? js(D.cards[S.d]) : '', CARDFONTS: readme ? js(D.cardFonts[S.d]) : '', FONTS: D.fonts[S.d], START: js(at), THEME: S.t };
+    return s.replace(/\{\{(CARDS|CARDFONTS|FONTS|START|THEME)\}\}/g, function (m, k) { return put[k]; });
+  }
+  function fit() {
+    if (stage.hidden) return;
+    var W = stage.clientWidth, H = stage.clientHeight, phone = S.w === 'phone', pad = phone ? 14 : 0;
+    var w = phone ? 390 : S.p === 'readme' ? Math.max(944, W) : Math.max(1280, W), s = Math.min(1, (W - 2 * pad) / w), h = (H - 2 * pad) / s;
+    if (phone) h = Math.min(h, 844);
+    box.style.width = w + 'px'; box.style.height = h + 'px';
+    box.style.transform = 'translate(' + Math.round((W - w * s) / 2) + 'px,' + pad + 'px) scale(' + s + ')';
+  }
+  function load() {
+    loaded = S.d + S.p + S.w; clearTimeout(timer); note.hidden = true;
+    box.className = S.w === 'phone' ? 'phone' : ''; pic.src = grid.querySelector('[data-v="' + key() + '"] img').src;
+    if (frame) frame.remove();
+    frame = d.createElement('iframe'); frame.title = d.querySelector('[data-v="' + key() + '"] span').textContent; frame.srcdoc = page(); box.appendChild(frame);
+    timer = setTimeout(function () { box.classList.add('stuck'); note.hidden = false; }, 8000);
+  }
+  function show(change) {
+    for (var k in change) S[k] = change[k];
+    bar.hidden = stage.hidden = false; grid.hidden = true;
+    ['d', 'p', 't', 'w'].forEach(function (n) { d.querySelector('input[name=' + n + '][value=' + S[n] + ']').checked = true; });
+    $('count').textContent = (views.indexOf(key()) + 1) + ' of 12';
+    jump.querySelector('[value=tracker]').disabled = S.p === 'site'; jump.querySelector('[value=charts]').disabled = S.p === 'readme';
+    fit();
+    if (loaded !== S.d + S.p + S.w) load(); else frame.contentWindow.postMessage({ theme: S.t }, '*');
+  }
+  function step(n) { var v = views[(views.indexOf(key()) + n + 12) % 12].split('-'); show({ d: v[0], p: v[1], t: v[2] }); }
+  function overview() { bar.hidden = stage.hidden = true; grid.hidden = false; if (frame) frame.remove(); frame = null; loaded = ''; at = null; clearTimeout(timer); }
+
+  grid.addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (!b) return; var v = b.dataset.v.split('-'); at = null; jump.value = 'top'; show({ d: v[0], p: v[1], t: v[2] }); });
+  bar.addEventListener('change', function (e) {
+    if (e.target === jump) { frame.contentWindow.postMessage({ go: { id: jump.value } }, '*'); return; }
+    var c = {}; c[e.target.name] = e.target.value; show(c);
+  });
+  $('all').onclick = overview; $('prev').onclick = function () { step(-1); }; $('next').onclick = function () { step(1); };
+  addEventListener('keydown', function (e) { if (!stage.hidden && !/^(INPUT|SELECT)$/.test(e.target.tagName)) { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'Escape') overview(); } });
+  addEventListener('message', function (e) {
+    if (!frame || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.ready) { clearTimeout(timer); note.hidden = true; box.classList.remove('stuck'); box.classList.add('ready'); }
+    if (e.data.at) { at = e.data.at; jump.value = at.id; }
+    if (e.data.key) step(e.data.key === 'ArrowLeft' ? -1 : 1);
+  });
+  addEventListener('resize', fit); if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+})(document);
+</script>
+</body>
+</html>
