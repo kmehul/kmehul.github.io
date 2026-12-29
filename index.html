@@ -75,12 +75,12 @@
 <section class="section about" id="about">
   <div class="wrap">
     <p class="eyebrow reveal">About</p>
-    <p class="statement reveal"><span class="t1">I am a data analyst with a master's in Information Systems from Northeastern University, Boston. I get raw data into a shape that can be queried, then turn what it shows into a recommendation.</span> <span class="t2">SQL, Python, and Tableau do most of that work. When the data sits in many separate sources, I build the pipeline and the warehouse first, using Talend and Alteryx. My dashboards are made for people who will never read the query behind them.</span></p>
+    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, experienced in data extraction, preparation, and validation, and in visualization and business intelligence through analytics projects.</span> <span class="t2">I use Python (pandas) and SQL to turn raw data into recommendations and Tableau dashboards that non-technical audiences can follow. I also design dimensional models and build ETL workflows that bring data from many sources into one warehouse.</span></p>
   </div>
 </section>
 <section class="section experience" id="experience">
   <div class="wrap">
-    <header class="section-head reveal"><p class="eyebrow">Experience</p><h2 class="section-title"><span class="t1">Grants data, end to end.</span> <span class="t2">What I did with a grants team's dataset of about 8,000 prospective funders.</span></h2></header>
+    <header class="section-head reveal"><p class="eyebrow">Experience</p><h2 class="section-title"><span class="t1">Grants data, end to end.</span> <span class="t2">Extracting, auditing, and enriching records on prospective funders for a nonprofit.</span></h2></header>
     <article class="xp card reveal">
       <div class="xp-head">
         <div>
@@ -95,11 +95,11 @@
         <div class="stat"><dt class="stat-value">~<span data-count="80" data-decimals="0">80</span>%</dt><dd class="stat-label">of assigned foundations with packages ready before the project deadline</dd></div>
       </dl>
       <ul class="xp-list">
-        <li>Read the IRS 990 filings and websites of about 2,000 foundations and recorded each one as a structured profile in Google Sheets.</li>
-        <li>Went through all 8,000 records field by field and fixed the entries that broke the format, so priorities and outreach could be set from clean data.</li>
-        <li>Reviewed the dataset for missing data in several rounds. Gaps that could be filled went to follow-up with the resolution logged; records that could never be completed were closed.</li>
-        <li>Sorted the foundations with fixed deadlines into monthly Monday.com boards with the grants team, so a year of applications could be worked through in deadline order.</li>
-        <li>Matched the foundations assigned to me with the documents their applications require. About 80% had a package ready to submit before the May 2025 deadline.</li>
+        <li>Built structured Google Sheets profiles for ~2,000 of 8,000 grant-making foundations tracked as prospective funders, extracting data from IRS 990 filings and foundation websites.</li>
+        <li>Audited all 8,000 prospective-funder records in Google Sheets for structure and formatting, resolving field-level inconsistencies for reliable grant prioritization and outreach.</li>
+        <li>Ran a missing-data gap analysis across the full foundation dataset over multiple review cycles, triaging recoverable gaps for follow-up, logging resolutions, and closing out permanently incomplete records.</li>
+        <li>Segmented the ~6,300 of 8,000 prospective funders that had fixed application deadlines into monthly Monday.com boards alongside the grants team, covering a 12-month grant pipeline prioritized by application window.</li>
+        <li>Enriched assigned foundation records with their required application documents from a centralized repository, making grant packages for ~80% of those foundations submission-ready before the May 2025 project deadline.</li>
       </ul>
     </article>
   </div>
@@ -134,7 +134,7 @@
         </section>
         <section class="case-block">
           <h4>The approach</h4>
-          <p>Cleaning in pandas took 95,350 raw trips down to 94,689: 355 had no end station and 306 ended at New York City docks. PostgreSQL views then calculate each station's daily bike flow and imbalance. Quiet stations can look extreme on a handful of rides, so a day counts only above 25 rides and a station needs at least 6 such days out of 31. Of the 108 stations, 84 had a day that counted and 81 had enough of them. All 108 are on the Tableau map.</p>
+          <p>Cleaned 95,350 raw trips in pandas, removing 355 null records and 306 NYC-bound rides to leave 94,689. Built reusable PostgreSQL views for each station's daily bike flow and imbalance, and kept low-volume noise out of the rankings with a two-stage reliability filter that narrowed 108 stations to 84 (more than 25 total daily rides), then 81 (at least 6 qualifying days of 31). Published a Tableau map of every station.</p>
         </section>
       </div>
 
@@ -196,7 +196,7 @@
 
       <aside class="callout">
         <p class="callout-label">One source of truth</p>
-        <p>Station flow, imbalance, and coordinates are each defined once, as PostgreSQL views. The analysis queries and the export behind the Tableau map both read from them.</p>
+        <p>The station flow, imbalance, and coordinate views are defined once in PostgreSQL and shared by the SQL analysis and the Tableau map export.</p>
       </aside>
 
       <p class="case-links">
@@ -206,12 +206,12 @@
     </article>
     <div class="mini-grid">
       <article class="mini card reveal">
-        <figure class="fig mini-fig"><img src="assets/imdb-model.png" width="1219" height="762" loading="lazy" decoding="async" alt="E/R Studio logical model of the IMDB warehouse with dimension, fact and bridge tables."><figcaption>The warehouse model in E/R Studio: 6 dimensions, 2 fact tables, and 4 bridge tables.</figcaption></figure>
+        <figure class="fig mini-fig"><img src="assets/imdb-model.png" width="1219" height="762" loading="lazy" decoding="async" alt="E/R Studio logical model of the IMDB warehouse with dimension, fact and bridge tables."><figcaption>The 12-table dimensional model in E/R Studio: 6 dimensions, 2 fact tables, and 4 bridge tables.</figcaption></figure>
         <div class="mini-body">
           <p class="mini-meta">Dec 2023 - Apr 2024</p>
           <h3 class="mini-title">IMDB Movie Data Analysis</h3>
           <p class="mini-stack"><span>Alteryx</span> &middot; <span>Talend</span> &middot; <span>Tableau</span> &middot; <span>Azure SQL</span> &middot; <span>E/R Studio</span></p>
-          <p class="mini-desc">Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built the Tableau dashboards on top: ratings and revenue compared by genre, output and ratings followed year by year, and releases broken down by season and region.</p>
+          <p class="mini-desc">Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built self-service Tableau dashboards that let users compare ratings and revenue by genre, track output and rating trends across years, and review seasonal release performance and regional release footprint.</p>
           <ul class="chips"><li>~1M source records</li><li>17 sources</li><li>~8.9M-record warehouse</li><li>12 tables</li></ul>
           <a class="text-link" href="https://github.com/kmehul/IMDB-Movie-Data-Analysis" target="_blank" rel="noopener">View repository <svg class="arr" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="arr-line" d="M0 5h7"/><path class="arr-tip" d="M1 1l4 4-4 4"/></svg></a>
         </div>
