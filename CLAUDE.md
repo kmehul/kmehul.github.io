@@ -38,3 +38,11 @@ When given a new resume PDF:
    needs `og-image.png` redone. The build asserts 94,689 trips and the 17.8% peak
    against the chart data, so changing those needs new data from the CitiBike notebooks.
 4. Rebuild, then ship as above.
+5. Check the same changes against the GitHub profile cards (`kmehul/kmehul`), which repeat
+   the title, job, projects, skills, education and email. All of it is in that repo's
+   `scripts/build_assets.py`, including the image descriptions (`ALT`) and the links
+   (`LINKS`); `README.md` and `assets/` are generated. Rebuild with
+   `python3 scripts/build_assets.py`, using the fontTools version pinned in that repo's
+   workflow, then commit and push straight to its `main`. The owner has given standing
+   permission for this too. An hourly workflow also commits there, so if the push is
+   rejected, merge `origin/main`, rebuild, commit, then push again.
