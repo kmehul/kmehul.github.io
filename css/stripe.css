@@ -24,8 +24,10 @@
 }
 body { font-size: 17px; line-height: 1.55; color: var(--body); font-weight: 400; }
 
-/* guide lines: solid at the container edges, dashed through the middle */
-.guides { position: fixed; inset: 0; pointer-events: none; z-index: 0; display: flex; justify-content: space-between; max-width: var(--max); margin: 0 auto; }
+/* guide lines: solid at the container edges, dashed through the middle. They belong to the
+   page, not the screen: pinned with position: fixed, they halved scrolling speed in WebKit */
+body { position: relative; }
+.guides { position: absolute; inset: 0; pointer-events: none; z-index: 0; display: flex; justify-content: space-between; max-width: var(--max); margin: 0 auto; }
 .guides i { width: 1px; height: 100%; background: var(--line); }
 .guides i:nth-child(2) { background: repeating-linear-gradient(to bottom, var(--line) 0 4px, transparent 4px 10px); }
 main, .footer { position: relative; z-index: 1; }
@@ -50,9 +52,8 @@ main, .footer { position: relative; z-index: 1; }
 /* --- hero --- */
 .hero { padding: calc(var(--nav-h) + 112px) 0 112px; overflow: hidden; }
 .hero-art { position: absolute; top: 0; right: 0; width: 64%; height: 100%; pointer-events: none; }
-.ribbon { position: absolute; top: -6%; right: -4%; width: 100%; height: 112%; animation: ribbon-drift 16s ease-in-out infinite alternate; transform-origin: 80% 20%; }
-@keyframes ribbon-drift { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(-18px, 12px, 0) rotate(-1.5deg); } }
-@media (prefers-reduced-motion: reduce) { .ribbon { animation: none; } }
+/* the ribbon stays still: drifting, it slowed Firefox without a graphics card to 5 frames a second */
+.ribbon { position: absolute; top: -6%; right: -4%; width: 100%; height: 112%; }
 .hero-inner { position: relative; }
 .hero-counter { font-size: 15px; font-weight: 500; color: var(--fg); margin-bottom: 32px; }
 .hero-counter span { color: var(--muted); font-weight: 400; }
@@ -119,7 +120,8 @@ main, .footer { position: relative; z-index: 1; }
 .case-links { margin-top: 36px; }
 
 .mini-grid { margin-top: 24px; }
-.mini-fig { background: var(--surface); border-bottom: 1px solid var(--line); padding: 24px; }
+/* isolate limits the multiply to the figure, so the rest of the page is not redrawn with it */
+.mini-fig { isolation: isolate; background: var(--surface); border-bottom: 1px solid var(--line); padding: 24px; }
 .mini-fig img { border-radius: 4px; mix-blend-mode: multiply; }
 .mini-fig figcaption { font-size: 13px; }
 .mini-body { padding: 28px 32px 32px; }
@@ -181,4 +183,16 @@ main, .footer { position: relative; z-index: 1; }
   .contact-form { padding: 24px 20px; }
   .mini-body { padding: 24px 20px 28px; }
   .skill { padding: 24px 20px; }
+}
+
+/* Wide screens: --shadow-card as a picture stretched around the card. Drawn live, shadows this
+   large made Firefox and WebKit miss frames while the cards fade in. If --shadow-card changes,
+   redraw the picture: a 230px box with 8px corners at 2x, with 60px of room left and right,
+   30px above and 90px below, and the box itself left transparent. Off in high-contrast mode,
+   which would paint the 170px border solid until the picture loads */
+@media (min-width: 1160px) and (forced-colors: none) {
+  .xp, .case, .contact-form { position: relative; box-shadow: none; }
+  .xp::before, .case::before, .contact-form::before { content: ""; position: absolute; inset: -31px -61px -91px; border: 170px solid transparent; border-image: url(../assets/card-shadow.webp) 340; pointer-events: none; }
+  /* keeps the project cards above the shadow of the card before them */
+  .mini-grid { position: relative; }
 }

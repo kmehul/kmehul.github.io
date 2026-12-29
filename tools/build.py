@@ -12,6 +12,7 @@ Every figure comes from the resume or the citibike-jc-mobility-analysis repo
 Copy rules: no em dashes, z-spellings, no filler adjectives.
 """
 import argparse
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -535,6 +536,11 @@ def nav(p):
 PREVIEW_BADGE = '''<a class="preview-badge" href="index.html" style="position:fixed;left:16px;bottom:16px;z-index:200;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(17,17,17,.88);color:#fff;font:500 13px/1 -apple-system,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.18)">Design preview: {label} &middot; All options</a>'''
 
 
+def versioned(path):
+    """The file's path plus a hash of its content, so a new page never runs with an old cached file."""
+    return f"{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]}"
+
+
 def page(key, preview=False):
     d = DESIGNS[key]
     p = "../" if preview else ""
@@ -569,8 +575,8 @@ def page(key, preview=False):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{d['fonts']}">
-  <link rel="stylesheet" href="{p}css/base.css">
-  <link rel="stylesheet" href="{p}css/{key}.css">
+  <link rel="stylesheet" href="{p}{versioned('css/base.css')}">
+  <link rel="stylesheet" href="{p}{versioned(f'css/{key}.css')}">
 </head>
 <body>
 {guides}{nav(p)}
@@ -585,7 +591,7 @@ def page(key, preview=False):
 {CONTACT}
 </main>
 {footer(p)}
-{badge}<script src="{p}js/site.js"></script>
+{badge}<script src="{p}{versioned('js/site.js')}"></script>
 </body>
 </html>
 '''
