@@ -114,10 +114,10 @@ body.menu-open { overflow: hidden; }
   html.js .reveal { opacity: 0; transform: translateY(20px); }
   html.js .reveal.in-view { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.25,.6,.3,1), transform .7s cubic-bezier(.25,.6,.3,1); }
   /* Safari 27.3 on a Mac stops drawing opacity and transform transitions while the page
-     scrolls (webkit.org/b/334875). site.js marks that browser, and the same fade runs
-     there on a plain number, which Safari works out frame by frame */
-  html.js.mac-safari .reveal { --shown: 0; opacity: var(--shown); transform: translateY(calc(20px - 20px * var(--shown))); }
-  html.js.mac-safari .reveal.in-view { --shown: 1; transition: --shown .7s cubic-bezier(.25,.6,.3,1); will-change: opacity, transform; }
+     scrolls (webkit.org/b/334875), and a similar freeze was seen on an iPhone. site.js marks
+     those browsers, and the same fade runs there on a plain number, worked out frame by frame */
+  html.js.safari .reveal { --shown: 0; opacity: var(--shown); transform: translateY(calc(20px - 20px * var(--shown))); }
+  html.js.safari .reveal.in-view { --shown: 1; transition: --shown .7s cubic-bezier(.25,.6,.3,1); will-change: opacity, transform; }
   html.js.no-anim .reveal { transition: none !important; }
 }
 

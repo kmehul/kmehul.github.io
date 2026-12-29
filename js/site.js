@@ -1,9 +1,10 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
-  // Safari on a Mac needs its own version of the fade-ins, see base.css. Only Safari
-  // has "Version/" in its name there, and versions too old for @property keep the usual one
-  if (window.CSS && CSS.registerProperty && /Macintosh.+Version\//.test(navigator.userAgent)) root.classList.add('mac-safari');
+  // Safari on a Mac and every browser on an iPhone or iPad need their own version of the
+  // fade-ins, see base.css. On a Mac only Safari has "Version/" in its name. Versions too
+  // old for @property keep the usual one
+  if (window.CSS && CSS.registerProperty && /iPhone|iPad|Macintosh.+Version\//.test(navigator.userAgent)) root.classList.add('safari');
 
   // ---- Contact form: send via FormSubmit AJAX, fall back to an inline mailto link
   var form = document.getElementById('contact-form');
@@ -97,9 +98,18 @@
     }, { rootMargin: '0px 0px -60px 0px' });
     var rearming = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (!entry.isIntersecting) entry.target.classList.remove('in-view');
+        if (entry.isIntersecting) return;
+        entry.target.classList.remove('in-view');
+        entry.target.style.willChange = '';
       });
     }, { rootMargin: '60px 0px' });
+    // On a phone a block can be several screens tall. If it kept its own layer it could
+    // flash blank during a fast flick, so it rejoins the page once it has faded in
+    if (window.matchMedia('(hover: none)').matches) {
+      document.addEventListener('transitionend', function (e) {
+        if (e.propertyName === '--shown') e.target.style.willChange = 'auto';
+      });
+    }
     for (var j = 0; j < revealEls.length; j++) {
       showing.observe(revealEls[j]);
       rearming.observe(revealEls[j]);
