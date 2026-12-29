@@ -79,16 +79,28 @@
   markScrolled();
   window.addEventListener('scroll', markScrolled, { passive: true });
 
-  // ---- Scroll reveal. Symmetric: any exit re-arms the element, so reveals
-  // replay on every pass through the viewport, scrolling down or up
+  // ---- Scroll reveal. Replays on every pass through the viewport, scrolling
+  // down or up. Showing and re-arming use separate observers so nothing flickers:
+  // a block shows once 60px of it is on screen, whatever its height, and re-arms
+  // only when all of it is 60px off screen. The second margin must stay larger
+  // than the reveal's 20px offset in base.css, or hiding a block could move it
+  // back into view and start a show/hide loop
   var revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
+    var showing = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        entry.target.classList.toggle('in-view', entry.isIntersecting);
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    for (var j = 0; j < revealEls.length; j++) io.observe(revealEls[j]);
+    }, { rootMargin: '0px 0px -60px 0px' });
+    var rearming = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) entry.target.classList.remove('in-view');
+      });
+    }, { rootMargin: '60px 0px' });
+    for (var j = 0; j < revealEls.length; j++) {
+      showing.observe(revealEls[j]);
+      rearming.observe(revealEls[j]);
+    }
   } else {
     for (var k = 0; k < revealEls.length; k++) revealEls[k].classList.add('in-view');
   }

@@ -109,8 +109,9 @@ body.menu-open { overflow: hidden; }
    Scroll reveal (replays both directions; site.js toggles .in-view)
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {
-  html.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s cubic-bezier(.25,.6,.3,1), transform .7s cubic-bezier(.25,.6,.3,1); }
-  html.js .reveal.in-view { opacity: 1; transform: none; }
+  /* the transition sits on .in-view, so blocks ease in but re-arm instantly off screen */
+  html.js .reveal { opacity: 0; transform: translateY(20px); }
+  html.js .reveal.in-view { opacity: 1; transform: none; transition: opacity .7s cubic-bezier(.25,.6,.3,1), transform .7s cubic-bezier(.25,.6,.3,1); }
   html.js.no-anim .reveal { transition: none !important; }
 }
 
