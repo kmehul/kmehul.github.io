@@ -1,6 +1,9 @@
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
+  // Safari on a Mac needs its own version of the fade-ins, see base.css. Only Safari
+  // has "Version/" in its name there, and versions too old for @property keep the usual one
+  if (window.CSS && CSS.registerProperty && /Macintosh.+Version\//.test(navigator.userAgent)) root.classList.add('mac-safari');
 
   // ---- Contact form: send via FormSubmit AJAX, fall back to an inline mailto link
   var form = document.getElementById('contact-form');
