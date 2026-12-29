@@ -305,32 +305,32 @@ def stats_band():
 ABOUT = '''<section class="section about" id="about">
   <div class="wrap">
     <p class="eyebrow reveal">About</p>
-    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, Boston, and hands-on professional experience in data operations and reporting.</span> <span class="t2">My work covers the full analysis cycle - from sourcing and cleaning raw data to building the reporting layer that teams use to make decisions. I work primarily in SQL, Python, and Tableau, with additional experience in Power BI, Alteryx, and Talend across ETL and dimensional modeling workflows.</span></p>
+    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, experienced in data extraction, preparation, and validation through nonprofit grants work, and in visualization and business intelligence through analytics projects.</span> <span class="t2">I turn raw data into prioritized recommendations and Tableau dashboards for non-technical audiences, using Python (pandas) and SQL. I design dimensional models and build ETL workflows that unify multi-source data into one analysis-ready data warehouse.</span></p>
   </div>
 </section>'''
 
 EXPERIENCE = f'''<section class="section experience" id="experience">
   <div class="wrap">
-    {section_head("Experience", "Grants intelligence, end to end.", "Building, auditing, and enriching a grants team's dataset of 8,000 foundations.")}
+    {section_head("Experience", "Grants data, end to end.", "Extracting, auditing, and enriching records on prospective funders for a nonprofit.")}
     <article class="xp card reveal">
       <div class="xp-head">
         <div>
           <h3 class="xp-role">Data Analyst</h3>
-          <p class="xp-org">Rebecca Everlene Trust Company &middot; Chicago, USA (Remote)</p>
+          <p class="xp-org">Rebecca Everlene Trust Company (Nonprofit) &middot; Chicago, USA (Remote)</p>
         </div>
         <p class="xp-dates">Oct 2024 - May 2025</p>
       </div>
-      <p class="xp-summary">Built a grants intelligence dataset from IRS 990 filings and foundation websites, then audited, gap-analyzed, and enriched it into submission-ready grant packages for the team.</p>
       <dl class="stats stats-3">
-        {stat("8,000", "records audited for structural integrity", 8000, prefix="~")}
+        {stat("8,000", "records audited for structure and formatting", 8000, prefix="~")}
         {stat("6,300", "foundations segmented across a 12-month grant pipeline", 6300, prefix="~")}
-        {stat("80", "of assigned foundations with packages ready before deadlines", 80, prefix="~", suffix="%")}
+        {stat("80", "of assigned foundations with packages ready before the project deadline", 80, prefix="~", suffix="%")}
       </dl>
       <ul class="xp-list">
-        <li>Extracted IRS 990 and foundation website data in Google Sheets for about 2,000 of the team's 8,000 organization records.</li>
-        <li>Audited the team's full 8,000-record dataset in Google Sheets for structural integrity and formatting consistency, resolving field-level inconsistencies across every record.</li>
-        <li>Ran a structured gap analysis with a resolution log across multiple review cycles, focusing follow-up on recoverable gaps.</li>
-        <li>Segmented foundations by application deadline into Monday.com boards alongside the grants team, enabling prioritization by application window.</li>
+        <li>Built structured Google Sheets profiles for ~2,000 of 8,000 grant-making foundations tracked as prospective funders, extracting data from IRS 990 filings and foundation websites.</li>
+        <li>Audited all 8,000 prospective-funder records in Google Sheets for structure and formatting, resolving field-level inconsistencies for reliable grant prioritization and outreach.</li>
+        <li>Ran a missing-data gap analysis across the full foundation dataset over multiple review cycles, triaging recoverable gaps for follow-up, logging resolutions, and closing out permanently incomplete records.</li>
+        <li>Segmented the ~6,300 of 8,000 prospective funders that had fixed application deadlines into monthly Monday.com boards alongside the grants team, covering a 12-month grant pipeline prioritized by application window.</li>
+        <li>Enriched assigned foundation records with their required application documents from a centralized repository, making grant packages for ~80% of those foundations submission-ready before the May 2025 project deadline.</li>
       </ul>
     </article>
   </div>
@@ -352,7 +352,7 @@ def case(p):
       </figure>
 
       <dl class="stats stats-4">
-        {stat("94,689", "verified trips", 94689)}
+        {stat("94,689", "trips after cleaning", 94689)}
         {stat("108", "stations mapped", 108)}
         {stat("10", "priority stations", 10)}
         {stat("17.8", "peak daily imbalance", 17.8, 1, suffix="%")}
@@ -365,7 +365,7 @@ def case(p):
         </section>
         <section class="case-block">
           <h4>The approach</h4>
-          <p>Cleaned 95,350 raw trips in pandas, removing 355 null records and 306 cross-system rides to leave 94,689. Built reusable PostgreSQL views for each station's daily bike flow and imbalance, and kept low-volume noise out of the rankings with a two-stage reliability filter (more than 25 daily rides on at least 6 of 31 days) that narrowed 108 stations to 84, then 81. Published a Tableau map of every station.</p>
+          <p>Cleaned 95,350 raw trips in pandas, removing 355 null records and 306 NYC-bound rides to leave 94,689. Built reusable PostgreSQL views for each station's daily bike flow and imbalance, and kept low-volume noise out of the rankings with a two-stage reliability filter that narrowed 108 stations to 84 (more than 25 total daily rides), then 81 (at least 6 qualifying days of 31). Published a Tableau map of every station.</p>
         </section>
       </div>
 
@@ -399,7 +399,7 @@ def case(p):
 
       <aside class="callout">
         <p class="callout-label">One source of truth</p>
-        <p>The station flow, imbalance, and coordinate views are defined once in PostgreSQL and shared by the SQL analysis and the Tableau map export, eliminating discrepancies between the two.</p>
+        <p>The station flow, imbalance, and coordinate views are defined once in PostgreSQL and shared by the SQL analysis and the Tableau map export.</p>
       </aside>
 
       <p class="case-links">
@@ -427,7 +427,7 @@ def mini(p, key, dates, title, items, desc, chips, img, w, h, alt, caption):
 def projects(p):
     imdb = mini(p, "imdb", "Dec 2023 - Apr 2024", "IMDB Movie Data Analysis",
                 ["Alteryx", "Talend", "Tableau", "Azure SQL", "E/R Studio"],
-                "Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built Tableau dashboards covering genre ratings and revenue, multi-year output and rating trends, seasonal release performance, and regional release footprint.",
+                "Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built self-service Tableau dashboards that let users compare ratings and revenue by genre, track output and rating trends across years, and review seasonal release performance and regional release footprint.",
                 ["~1M source records", "17 sources", "~8.9M-record warehouse", "12 tables"],
                 "imdb-model.png", 1219, 762,
                 "E/R Studio logical model of the IMDB warehouse with dimension, fact and bridge tables.",
@@ -462,10 +462,10 @@ SKILLS = f'''<section class="section skills" id="skills">
   <div class="wrap">
     {section_head("Skills", "The toolkit.", "What I use, and what I use it for.")}
     <div class="skills-grid">
-      {skill("Analytics &amp; Visualization", ["Tableau", "Power BI"], ["Business intelligence", "Dashboards", "KPIs", "Drill-downs", "Ad-hoc analysis", "Data storytelling"])}
-      {skill("Languages", ["SQL", "Python", "pandas", "matplotlib", "seaborn"], ["Data manipulation", "Data cleaning", "Querying", "Exploratory data analysis"])}
+      {skill("Analytics &amp; Visualization", ["Tableau", "Power BI", "Google Sheets"], ["Business intelligence", "Dashboards", "KPIs", "Drill-downs", "Ad hoc analysis"])}
+      {skill("Languages", ["SQL", "Python", "pandas", "matplotlib", "seaborn"], ["Data manipulation", "Data cleaning", "Exploratory data analysis"])}
       {skill("Data Preparation", ["Alteryx", "Talend"], ["ETL", "Data profiling", "Data transformation", "Data integration", "Data quality"])}
-      {skill("Databases", ["PostgreSQL", "SQL Server", "Azure SQL", "MySQL", "E/R Studio"], ["Relational databases", "Dimensional modeling", "Data warehousing", "Data modeling"])}
+      {skill("Databases &amp; Modeling", ["PostgreSQL", "SQL Server", "Azure SQL", "MySQL", "E/R Studio"], ["Relational databases", "Dimensional modeling", "Data warehousing", "Data modeling"])}
     </div>
   </div>
 </section>'''

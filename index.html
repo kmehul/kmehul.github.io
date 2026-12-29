@@ -75,31 +75,31 @@
 <section class="section about" id="about">
   <div class="wrap">
     <p class="eyebrow reveal">About</p>
-    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, Boston, and hands-on professional experience in data operations and reporting.</span> <span class="t2">My work covers the full analysis cycle - from sourcing and cleaning raw data to building the reporting layer that teams use to make decisions. I work primarily in SQL, Python, and Tableau, with additional experience in Power BI, Alteryx, and Talend across ETL and dimensional modeling workflows.</span></p>
+    <p class="statement reveal"><span class="t1">I am a Data Analyst with an MS in Information Systems from Northeastern University, experienced in data extraction, preparation, and validation through nonprofit grants work, and in visualization and business intelligence through analytics projects.</span> <span class="t2">I turn raw data into prioritized recommendations and Tableau dashboards for non-technical audiences, using Python (pandas) and SQL. I design dimensional models and build ETL workflows that unify multi-source data into one analysis-ready data warehouse.</span></p>
   </div>
 </section>
 <section class="section experience" id="experience">
   <div class="wrap">
-    <header class="section-head reveal"><p class="eyebrow">Experience</p><h2 class="section-title"><span class="t1">Grants intelligence, end to end.</span> <span class="t2">Building, auditing, and enriching a grants team's dataset of 8,000 foundations.</span></h2></header>
+    <header class="section-head reveal"><p class="eyebrow">Experience</p><h2 class="section-title"><span class="t1">Grants data, end to end.</span> <span class="t2">Extracting, auditing, and enriching records on prospective funders for a nonprofit.</span></h2></header>
     <article class="xp card reveal">
       <div class="xp-head">
         <div>
           <h3 class="xp-role">Data Analyst</h3>
-          <p class="xp-org">Rebecca Everlene Trust Company &middot; Chicago, USA (Remote)</p>
+          <p class="xp-org">Rebecca Everlene Trust Company (Nonprofit) &middot; Chicago, USA (Remote)</p>
         </div>
         <p class="xp-dates">Oct 2024 - May 2025</p>
       </div>
-      <p class="xp-summary">Built a grants intelligence dataset from IRS 990 filings and foundation websites, then audited, gap-analyzed, and enriched it into submission-ready grant packages for the team.</p>
       <dl class="stats stats-3">
-        <div class="stat"><dt class="stat-value">~<span data-count="8000" data-decimals="0">8,000</span></dt><dd class="stat-label">records audited for structural integrity</dd></div>
+        <div class="stat"><dt class="stat-value">~<span data-count="8000" data-decimals="0">8,000</span></dt><dd class="stat-label">records audited for structure and formatting</dd></div>
         <div class="stat"><dt class="stat-value">~<span data-count="6300" data-decimals="0">6,300</span></dt><dd class="stat-label">foundations segmented across a 12-month grant pipeline</dd></div>
-        <div class="stat"><dt class="stat-value">~<span data-count="80" data-decimals="0">80</span>%</dt><dd class="stat-label">of assigned foundations with packages ready before deadlines</dd></div>
+        <div class="stat"><dt class="stat-value">~<span data-count="80" data-decimals="0">80</span>%</dt><dd class="stat-label">of assigned foundations with packages ready before the project deadline</dd></div>
       </dl>
       <ul class="xp-list">
-        <li>Extracted IRS 990 and foundation website data in Google Sheets for about 2,000 of the team's 8,000 organization records.</li>
-        <li>Audited the team's full 8,000-record dataset in Google Sheets for structural integrity and formatting consistency, resolving field-level inconsistencies across every record.</li>
-        <li>Ran a structured gap analysis with a resolution log across multiple review cycles, focusing follow-up on recoverable gaps.</li>
-        <li>Segmented foundations by application deadline into Monday.com boards alongside the grants team, enabling prioritization by application window.</li>
+        <li>Built structured Google Sheets profiles for ~2,000 of 8,000 grant-making foundations tracked as prospective funders, extracting data from IRS 990 filings and foundation websites.</li>
+        <li>Audited all 8,000 prospective-funder records in Google Sheets for structure and formatting, resolving field-level inconsistencies for reliable grant prioritization and outreach.</li>
+        <li>Ran a missing-data gap analysis across the full foundation dataset over multiple review cycles, triaging recoverable gaps for follow-up, logging resolutions, and closing out permanently incomplete records.</li>
+        <li>Segmented the ~6,300 of 8,000 prospective funders that had fixed application deadlines into monthly Monday.com boards alongside the grants team, covering a 12-month grant pipeline prioritized by application window.</li>
+        <li>Enriched assigned foundation records with their required application documents from a centralized repository, making grant packages for ~80% of those foundations submission-ready before the May 2025 project deadline.</li>
       </ul>
     </article>
   </div>
@@ -121,7 +121,7 @@
       </figure>
 
       <dl class="stats stats-4">
-        <div class="stat"><dt class="stat-value"><span data-count="94689" data-decimals="0">94,689</span></dt><dd class="stat-label">verified trips</dd></div>
+        <div class="stat"><dt class="stat-value"><span data-count="94689" data-decimals="0">94,689</span></dt><dd class="stat-label">trips after cleaning</dd></div>
         <div class="stat"><dt class="stat-value"><span data-count="108" data-decimals="0">108</span></dt><dd class="stat-label">stations mapped</dd></div>
         <div class="stat"><dt class="stat-value"><span data-count="10" data-decimals="0">10</span></dt><dd class="stat-label">priority stations</dd></div>
         <div class="stat"><dt class="stat-value"><span data-count="17.8" data-decimals="1">17.8</span>%</dt><dd class="stat-label">peak daily imbalance</dd></div>
@@ -134,7 +134,7 @@
         </section>
         <section class="case-block">
           <h4>The approach</h4>
-          <p>Cleaned 95,350 raw trips in pandas, removing 355 null records and 306 cross-system rides to leave 94,689. Built reusable PostgreSQL views for each station's daily bike flow and imbalance, and kept low-volume noise out of the rankings with a two-stage reliability filter (more than 25 daily rides on at least 6 of 31 days) that narrowed 108 stations to 84, then 81. Published a Tableau map of every station.</p>
+          <p>Cleaned 95,350 raw trips in pandas, removing 355 null records and 306 NYC-bound rides to leave 94,689. Built reusable PostgreSQL views for each station's daily bike flow and imbalance, and kept low-volume noise out of the rankings with a two-stage reliability filter that narrowed 108 stations to 84 (more than 25 total daily rides), then 81 (at least 6 qualifying days of 31). Published a Tableau map of every station.</p>
         </section>
       </div>
 
@@ -196,7 +196,7 @@
 
       <aside class="callout">
         <p class="callout-label">One source of truth</p>
-        <p>The station flow, imbalance, and coordinate views are defined once in PostgreSQL and shared by the SQL analysis and the Tableau map export, eliminating discrepancies between the two.</p>
+        <p>The station flow, imbalance, and coordinate views are defined once in PostgreSQL and shared by the SQL analysis and the Tableau map export.</p>
       </aside>
 
       <p class="case-links">
@@ -211,7 +211,7 @@
           <p class="mini-meta">Dec 2023 - Apr 2024</p>
           <h3 class="mini-title">IMDB Movie Data Analysis</h3>
           <p class="mini-stack"><span>Alteryx</span> &middot; <span>Talend</span> &middot; <span>Tableau</span> &middot; <span>Azure SQL</span> &middot; <span>E/R Studio</span></p>
-          <p class="mini-desc">Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built Tableau dashboards covering genre ratings and revenue, multi-year output and rating trends, seasonal release performance, and regional release footprint.</p>
+          <p class="mini-desc">Built Talend jobs to load about 1 million source records from 17 heterogeneous sources into a 12-table dimensional model on Azure SQL, expanding many-to-many relationships into a warehouse of about 8.9 million records. Designed the model in E/R Studio, profiled and validated all source data in Alteryx, and built self-service Tableau dashboards that let users compare ratings and revenue by genre, track output and rating trends across years, and review seasonal release performance and regional release footprint.</p>
           <ul class="chips"><li>~1M source records</li><li>17 sources</li><li>~8.9M-record warehouse</li><li>12 tables</li></ul>
           <a class="text-link" href="https://github.com/kmehul/IMDB-Movie-Data-Analysis" target="_blank" rel="noopener">View repository <svg class="arr" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path class="arr-line" d="M0 5h7"/><path class="arr-tip" d="M1 1l4 4-4 4"/></svg></a>
         </div>
@@ -234,10 +234,10 @@
   <div class="wrap">
     <header class="section-head reveal"><p class="eyebrow">Skills</p><h2 class="section-title"><span class="t1">The toolkit.</span> <span class="t2">What I use, and what I use it for.</span></h2></header>
     <div class="skills-grid">
-      <div class="skill reveal"><h3 class="skill-title">Analytics &amp; Visualization</h3><ul class="pills"><li>Tableau</li><li>Power BI</li></ul><p class="skill-subs"><span>Business intelligence</span> &middot; <span>Dashboards</span> &middot; <span>KPIs</span> &middot; <span>Drill-downs</span> &middot; <span>Ad-hoc analysis</span> &middot; <span>Data storytelling</span></p></div>
-      <div class="skill reveal"><h3 class="skill-title">Languages</h3><ul class="pills"><li>SQL</li><li>Python</li><li>pandas</li><li>matplotlib</li><li>seaborn</li></ul><p class="skill-subs"><span>Data manipulation</span> &middot; <span>Data cleaning</span> &middot; <span>Querying</span> &middot; <span>Exploratory data analysis</span></p></div>
+      <div class="skill reveal"><h3 class="skill-title">Analytics &amp; Visualization</h3><ul class="pills"><li>Tableau</li><li>Power BI</li><li>Google Sheets</li></ul><p class="skill-subs"><span>Business intelligence</span> &middot; <span>Dashboards</span> &middot; <span>KPIs</span> &middot; <span>Drill-downs</span> &middot; <span>Ad hoc analysis</span></p></div>
+      <div class="skill reveal"><h3 class="skill-title">Languages</h3><ul class="pills"><li>SQL</li><li>Python</li><li>pandas</li><li>matplotlib</li><li>seaborn</li></ul><p class="skill-subs"><span>Data manipulation</span> &middot; <span>Data cleaning</span> &middot; <span>Exploratory data analysis</span></p></div>
       <div class="skill reveal"><h3 class="skill-title">Data Preparation</h3><ul class="pills"><li>Alteryx</li><li>Talend</li></ul><p class="skill-subs"><span>ETL</span> &middot; <span>Data profiling</span> &middot; <span>Data transformation</span> &middot; <span>Data integration</span> &middot; <span>Data quality</span></p></div>
-      <div class="skill reveal"><h3 class="skill-title">Databases</h3><ul class="pills"><li>PostgreSQL</li><li>SQL Server</li><li>Azure SQL</li><li>MySQL</li><li>E/R Studio</li></ul><p class="skill-subs"><span>Relational databases</span> &middot; <span>Dimensional modeling</span> &middot; <span>Data warehousing</span> &middot; <span>Data modeling</span></p></div>
+      <div class="skill reveal"><h3 class="skill-title">Databases &amp; Modeling</h3><ul class="pills"><li>PostgreSQL</li><li>SQL Server</li><li>Azure SQL</li><li>MySQL</li><li>E/R Studio</li></ul><p class="skill-subs"><span>Relational databases</span> &middot; <span>Dimensional modeling</span> &middot; <span>Data warehousing</span> &middot; <span>Data modeling</span></p></div>
     </div>
   </div>
 </section>

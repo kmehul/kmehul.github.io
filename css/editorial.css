@@ -88,7 +88,6 @@ body { font-family: var(--font-display); font-size: 19px; line-height: 1.62; col
 .xp-role { font-size: 32px; font-weight: 600; letter-spacing: -.015em; line-height: 1.1; }
 .xp-org { font-style: italic; color: var(--muted); margin-top: 4px; }
 .xp-dates { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
-.xp-summary { margin-top: 18px; font-size: 21px; line-height: 1.5; }
 .xp .stats { margin: 32px 0; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .xp-list { display: grid; gap: 10px; }
 .xp-list li { position: relative; padding-left: 26px; font-size: 18px; }

@@ -97,7 +97,6 @@ body { font-size: 16px; line-height: 1.6; color: var(--muted); }
 .xp-role { font-size: 24px; font-weight: 600; letter-spacing: -.04em; color: var(--fg); }
 .xp-org { color: var(--muted); margin-top: 4px; }
 .xp-dates { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.xp-summary { margin-top: 20px; max-width: 720px; font-size: 18px; color: var(--fg); letter-spacing: -.01em; }
 .xp .stats { margin: 32px 0; border: 1px solid var(--line); border-radius: 8px; }
 .xp .stat { padding: 20px 24px; border-left: 1px solid var(--line); }
 .xp .stat:first-child { border-left: 0; }
